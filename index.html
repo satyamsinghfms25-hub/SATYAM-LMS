@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Leads Management</title>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<main class="container">
+		<header class="site-header">
+			<div class="brand">
+				<h1>Leads<span class="accent">Pro</span></h1>
+				<p class="tag">Manage your prospects with a clean, modern workspace.</p>
+			</div>
+		</header>
+		<div class="stats-grid">
+			<div class="stat-card">
+				<span class="stat-value" id="leadCount">0</span>
+				<p class="stat-label">Leads saved</p>
+			</div>
+		</div>
+		<section class="card">
+			<h2>Add / Edit Lead</h2>
+			<form id="leadForm">
+				<div class="row">
+					<label>Name</label>
+					<input type="text" id="name" required />
+				</div>
+
+				<div class="row">
+					<label>Instagram URL or Username</label>
+					<input type="text" id="instagram" placeholder="instagram.com/username or @username" required />
+				</div>
+
+				<div class="row">
+					<label>Source</label>
+					<select id="sourceSelect">
+						<option value="Instagram">Instagram</option>
+						<option value="Facebook">Facebook</option>
+						<option value="Referral">Referral</option>
+						<option value="Other">Other</option>
+						<option value="__add_new__">Add new source...</option>
+					</select>
+					<input type="text" id="newSource" class="hidden" placeholder="New source" />
+				</div>
+
+			<div class="row">
+				<label>ICP (Ideal Customer Profile)</label>
+				<select id="icpSelect">
+					<option value="">Select ICP</option>
+					<option value="Real Estate">Real Estate</option>
+					<option value="Influencer">Influencer</option>
+					<option value="D2C">D2C</option>
+					<option value="Others">Others</option>
+				</select>
+			</div>
+
+			<div class="row">
+				<label>Lead Stage</label>
+				<select id="stageSelect">
+					<option value="">Select Stage</option>
+					<option value="New Lead">New Lead</option>
+					<option value="Contacted">Contacted</option>
+					<option value="Connected">Connected</option>
+					<option value="Not Interested">Not Interested</option>
+					<option value="Qualified">Qualified</option>
+					<option value="Converted">Converted</option>
+				</select>
+			</div>
+
+			<div class="row">
+				<label>Contact Number</label>
+				<input type="tel" id="phone" placeholder="+1 (555) 000-0000" />
+			</div>
+
+			<div class="row actions">
+				<button type="submit" id="saveBtn">Save Lead</button>
+				<button type="button" id="clearBtn">Clear</button>
+			</div>
+		</form>
+	</section>
+
+	<section class="card">
+		<h2>Leads</h2>
+		<div class="filter-row">
+			<input id="searchInput" type="text" placeholder="Search by name, Instagram or source..." />
+			<select id="filterSource">
+				<option value="">All sources</option>
+				<option value="Instagram">Instagram</option>
+				<option value="Facebook">Facebook</option>
+				<option value="Referral">Referral</option>
+				<option value="Other">Other</option>
+			</select>
+			<select id="filterIcp">
+				<option value="">All ICPs</option>
+				<option value="Real Estate">Real Estate</option>
+				<option value="Influencer">Influencer</option>
+				<option value="D2C">D2C</option>
+				<option value="Others">Others</option>
+			</select>
+		</div>
+			<div class="toolbar">
+				<button id="exportBtn" class="btn">Export JSON</button>
+				<button id="exportCsvBtn" class="btn">Export CSV</button>
+				<input type="file" id="importFile" accept="application/json" />
+				<button id="clearAll" class="btn ghost">Clear All</button>
+			</div>
+			<ul id="leadsList" class="list"></ul>
+		</section>
+	</main>
+
+	<script>
+		// Supabase project values — user-provided keys
+		window.SUPABASE_URL = 'https://gpaxwaxawerdsvtkjbyl.supabase.co';
+		window.SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_H5kyNechwkiP8wQtEBmudg_UAd7w7fb';
+		window.SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdwYXh3YXhhd2VyZHN2dGtqYnlsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyODIzNjIsImV4cCI6MjA5Njg1ODM2Mn0.gtDsWSb347KG4tu8pG6KqEoAL6434NXCFvPFHdh1TWk';
+	</script>
+	<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.35.0/dist/supabase.min.js"></script>
+	<script src="app.js"></script>
+</body>
+</html>

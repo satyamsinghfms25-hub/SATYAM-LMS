@@ -1,0 +1,53 @@
+:root{--bg:#0f172a;--card:#0b1220;--muted:#9aa4b2;--accent1:#7c3aed;--accent2:#06b6d4}
+*{box-sizing:border-box;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+body{margin:0;background:linear-gradient(180deg,#071029 0%, #071a2b 60%);color:#e6eef8;min-height:100vh}
+.container{max-width:1000px;margin:36px auto;padding:20px}
+.site-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand h1{margin:0;font-size:28px}
+.brand .accent{color:var(--accent1);margin-left:6px}
+.tag{margin:2px 0 0;color:var(--muted);font-size:13px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:18px;border-radius:12px;box-shadow:0 6px 24px rgba(2,6,23,.6);margin-bottom:18px}
+.row{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.row label{width:160px;font-weight:600;color:var(--muted)}
+.row input[type=text],select{flex:1;padding:10px;border:1px solid rgba(255,255,255,0.06);border-radius:8px;background:transparent;color:inherit}
+.hidden{display:none}
+.actions{justify-content:flex-end}
+.actions button{margin-left:8px}
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+
+.auth-hint{display:block;margin-top:8px;color:#cbd5e1;font-size:13px}
+.list{list-style:none;padding:0;margin:0}
+.lead-item{display:flex;justify-content:space-between;align-items:flex-start;padding:14px;border-top:1px solid rgba(255,255,255,0.03)}
+.lead-meta{max-width:72%}
+.lead-meta h3{margin:0 0 6px;font-size:16px}
+.lead-meta p{margin:0;color:var(--muted);font-size:13px}
+.lead-actions button{margin-left:8px}
+.comments-panel{margin-top:14px;padding:14px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)}
+.comments-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:#cbd5e1;font-size:14px}
+.comments-list{display:grid;gap:8px;margin-bottom:12px}
+.comment-item{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.05);color:#e2e8f0;font-size:14px}
+.comment-empty{opacity:.7}
+.comment-form{display:grid;gap:8px}
+.comment-form textarea{width:100%;min-height:80px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.05);color:inherit;resize:vertical}
+.comment-form .btn{width:fit-content}
+.btn{padding:10px 16px;border-radius:999px;border:0;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;cursor:pointer;font-weight:700;transition:transform .18s ease,box-shadow .18s ease}
+.btn:hover{box-shadow:0 14px 30px rgba(29,78,216,.18);transform:translateY(-1px)}
+.btn.ghost{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:#e2e8f0}
+.btn.primary{background:linear-gradient(90deg,var(--accent2),var(--accent1))}
+.btn:active{transform:translateY(1px)}
+.hidden{display:none}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.stat-card{padding:18px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:16px}
+.stat-value{display:block;font-size:32px;font-weight:700;color:#fff}
+.stat-label{margin:6px 0 0;color:var(--muted);font-size:14px}
+.filter-row{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.filter-row input, .filter-row select{flex:1;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.05);color:inherit}
+.filter-row input::placeholder, .filter-row select{color:rgba(226,232,240,.6)}
+.row label{width:160px;font-weight:600;color:var(--muted)}
+@media(max-width:900px){.stats-grid{grid-template-columns:1fr}.filter-row{flex-direction:column;align-items:stretch}}
+@media(max-width:720px){.row{flex-direction:column;align-items:stretch}.row label{width:auto}}
+
+/* Auth box */
+.auth-box{display:flex;gap:8px;align-items:center}
+.auth-box input{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;width:160px}
+@media(max-width:720px){.auth-box{flex-direction:column;align-items:stretch}.auth-box input{width:100%}}
